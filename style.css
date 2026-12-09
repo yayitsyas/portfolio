@@ -6,7 +6,7 @@ body { background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-s
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: .25em; }
 
-header { position: fixed; inset: 0 0 auto 0; z-index: 1; display: flex; justify-content: space-between; padding: var(--pad); mix-blend-mode: difference; }
+header { position: fixed; inset: 0 0 auto 0; z-index: 1; display: flex; justify-content: space-between; padding: var(--pad) var(--pad) 3rem; background: linear-gradient(rgb(0 0 0 / .6), transparent); }
 nav a { margin-left: 1.5rem; }
 
 .hero { position: relative; height: 100svh; }
