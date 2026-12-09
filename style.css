@@ -24,3 +24,4 @@ h2 { font-size: 1.25rem; font-weight: 500; }
 footer { padding: var(--pad); padding-top: 4rem; max-width: 1500px; margin: auto; }
 footer p:first-child { max-width: 45ch; margin-bottom: 2rem; }
 footer a { margin-right: 1.5rem; white-space: nowrap; }
+.more { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
