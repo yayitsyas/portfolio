@@ -24,11 +24,20 @@ h2 { font-size: clamp(1.5rem, 3.5vw, 3rem); font-weight: 500; line-height: 1.1; 
 .feature:hover h2 { text-decoration: underline; text-underline-offset: .2em; }
 
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: var(--pad); padding: clamp(4rem, 10vw, 8rem) var(--pad); }
-.grid a { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; }
-.grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-.grid a:hover img { transform: scale(1.03); }
-.grid h3 { position: absolute; inset: auto 0 0 0; padding: 2rem 1rem .75rem; font-size: 1rem; font-weight: 500; background: linear-gradient(transparent, rgb(0 0 0 / .7)); }
+.stage { position: fixed; inset: 0; z-index: -1; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.stage.on { opacity: .55; }
+.stage img, .stage video { width: 100%; height: 100%; object-fit: cover; }
+.stage video, .stage.vid img { display: none; }
+.stage.vid video { display: block; }
+
+.index { padding: clamp(5rem, 12vw, 10rem) var(--pad); }
+.label { color: var(--dim); margin-bottom: 1.5rem; }
+.index ul { list-style: none; padding: 0; border-top: 1px solid rgb(255 255 255 / .15); }
+.index a { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; padding: 1rem 0; border-bottom: 1px solid rgb(255 255 255 / .15); transition: opacity .3s; }
+.index a span:first-child { font-size: clamp(1.25rem, 3vw, 2.5rem); font-weight: 500; letter-spacing: -.03em; }
+.index a span:last-child { color: var(--dim); white-space: nowrap; }
+.index a:hover { text-decoration: none; }
+.index ul:hover a:not(:hover) { opacity: .35; }
 
 footer { padding: var(--pad); padding-top: 2rem; padding-bottom: 4rem; }
 footer p:first-child { max-width: 45ch; margin-bottom: 2rem; color: var(--dim); }
