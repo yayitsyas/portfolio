@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcin Walaszczyk — Technical Environment Artist</title>
+<meta name="description" content="Portfolio of Marcin Walaszczyk: environment art, VFX and procedural tools.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1><a href="./">Marcin Walaszczyk</a> <span>Technical Environment Artist</span></h1>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="https://www.youtube.com/watch?v=WshSeJVYbd4">Reel</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <!-- 10-20s muted loop cut from the reel, ~1080p, under ~5 MB. poster = first frame. -->
+  <video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline></video>
+</section>
+
+<main id="work" class="work">
+  <!-- the city tool carries the site: cinematic + setup walkthrough live on its own page -->
+  <a href="city.html">
+    <img src="media/hero.jpg" alt="Procedurally generated city, viewport flipbook" loading="lazy">
+    <h2>Procedural city builder</h2>
+    <p>Houdini tool for artists to lay out cities · wave function collapse solver · cinematic and setup breakdown</p>
+  </a>
+  <!-- 2-3 smaller pieces below, only if they hold up next to it -->
+  <a href="projects/project-two.html">
+    <img src="media/project-two.jpg" alt="" loading="lazy">
+    <h2>Project two</h2>
+    <p>What it is · what you did · tools</p>
+  </a>
+</main>
+
+<footer id="about">
+  <p>Two or three plain sentences: what you make, what you're looking for, where you're based.</p>
+  <p>
+    <a href="mailto:EMAIL">EMAIL</a>
+    <a href="ARTSTATION_URL">ArtStation</a>
+    <a href="https://www.youtube.com/@yayitsyasuo">YouTube</a>
+    <a href="LINKEDIN_URL">LinkedIn</a>
+    <a href="resume.pdf">Résumé (PDF)</a>
+  </p>
+</footer>
+
+<script>
+  // respect reduced-motion: show the poster instead of the loop
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.hero video').removeAttribute('autoplay');
+</script>
+</body>
+</html>
