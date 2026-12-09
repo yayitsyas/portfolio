@@ -12,6 +12,9 @@
 </head>
 <body>
 
+<!-- page background: a 16x9 copy of the hero video, blurred huge. Colour follows the video. -->
+<canvas id="ambient" width="16" height="9" aria-hidden="true"></canvas>
+
 <header>
   <a href="./">MW</a>
   <nav>
@@ -22,39 +25,50 @@
 </header>
 
 <section class="hero">
-  <!-- 10-20s muted loop cut from the reel, ~1080p, under ~5 MB. poster = first frame. -->
   <video src="media/hero.mp4" poster="media/hero.jpg" autoplay muted loop playsinline></video>
-  <div>
+  <div class="caption">
     <h1>Marcin Walaszczyk</h1>
     <p>Technical Environment Artist</p>
   </div>
 </section>
 
-<main id="work" class="work">
-  <!-- the city tool carries the site: cinematic + setup walkthrough live on its own page -->
-  <a href="city.html">
-    <img src="media/hero.jpg" alt="Procedurally generated city, viewport flipbook" loading="lazy">
-    <h2>Procedural city builder</h2>
-    <p>Houdini tool for artists to lay out cities · wave function collapse solver · cinematic and setup breakdown</p>
+<main id="work">
+  <!-- featured: one full-screen tile per major project -->
+  <a class="feature" href="city.html">
+    <video src="media/hero.mp4#t=6" muted loop playsinline autoplay></video>
+    <div class="caption">
+      <span>01</span>
+      <h2>Procedural city builder</h2>
+      <p>Houdini tool for artists to lay out cities · WFC solver · cinematic + setup breakdown</p>
+    </div>
   </a>
-  <!-- smaller pieces: stills are YouTube's own thumbnails, links open the video -->
-  <div class="more">
+
+  <a class="feature ph" href="#">
+    <div class="caption">
+      <span>02</span>
+      <h2>Production work — music videos</h2>
+      <p>PLACEHOLDER · client · studio · exactly which shots and FX were yours</p>
+    </div>
+  </a>
+
+  <!-- the rest: 16:9 grid -->
+  <section class="grid">
     <a href="https://www.youtube.com/watch?v=cTXxrppZzTA">
       <img src="https://i.ytimg.com/vi/cTXxrppZzTA/maxresdefault.jpg" alt="" loading="lazy">
-      <h2>Disintegration effect</h2>
-      <p>Houdini</p>
+      <h3>Disintegration effect</h3>
     </a>
     <a href="https://www.youtube.com/watch?v=Y-KC0yddRUY">
       <img src="https://i.ytimg.com/vi/Y-KC0yddRUY/maxresdefault.jpg" alt="" loading="lazy">
-      <h2>Perfume and hair animation</h2>
-      <p>Houdini · free scene file</p>
+      <h3>Perfume and hair animation</h3>
     </a>
     <a href="https://www.youtube.com/watch?v=37BBS7jg7yc">
       <img src="https://i.ytimg.com/vi/37BBS7jg7yc/hqdefault.jpg" alt="" loading="lazy">
-      <h2>Fire FX</h2>
-      <p>Houdini</p>
+      <h3>Fire FX</h3>
     </a>
-  </div>
+    <a class="ph" href="#"><h3>Placeholder</h3></a>
+    <a class="ph" href="#"><h3>Placeholder</h3></a>
+    <a class="ph" href="#"><h3>Placeholder</h3></a>
+  </section>
 </main>
 
 <footer id="about">
@@ -69,8 +83,16 @@
 </footer>
 
 <script>
-  // respect reduced-motion: show the poster instead of the loop
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.hero video').removeAttribute('autoplay');
+  const hero = document.querySelector('.hero video');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach(v => v.pause());
+
+  // ambient: blend each new frame in at low alpha so colour drifts instead of flickering
+  const g = document.getElementById('ambient').getContext('2d');
+  g.globalAlpha = 0.06;
+  (function tick() {
+    if (hero.readyState >= 2) g.drawImage(hero, 0, 0, 16, 9);
+    requestAnimationFrame(tick);
+  })();
 </script>
 </body>
 </html>
