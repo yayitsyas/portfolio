@@ -11,18 +11,22 @@ a:hover { text-decoration: underline; text-underline-offset: .25em; }
 header { position: fixed; inset: 0 0 auto 0; z-index: 2; display: flex; justify-content: space-between; padding: var(--pad) var(--pad) 3rem; background: linear-gradient(rgb(0 0 0 / .6), transparent); }
 nav a { margin-left: 1.5rem; }
 
-/* hero and featured tiles share one shape: full screen, media covers, caption bottom-left */
-.hero, .feature { position: relative; display: block; height: 100svh; overflow: hidden; }
-.hero video, .feature video, .feature img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.caption { position: absolute; inset: auto 0 0 0; padding: 8rem var(--pad) var(--pad); background: linear-gradient(transparent, rgb(0 0 0 / .6)); }
-h1 { font-size: clamp(2.25rem, 7vw, 6rem); font-weight: 500; line-height: 1; letter-spacing: -.04em; }
-h2 { font-size: clamp(1.5rem, 3.5vw, 3rem); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
-.caption p, .caption span { color: var(--dim); }
-.caption p { margin-top: .5rem; }
-.caption span { display: block; margin-bottom: .5rem; }
+/* hero: full screen, caption bottom-left */
+.hero { position: relative; height: 100svh; overflow: hidden; }
+.hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .caption { position: absolute; inset: auto 0 0 0; display: flex; gap: 1.25rem; align-items: baseline; padding: 6rem var(--pad) var(--pad); background: linear-gradient(transparent, rgb(0 0 0 / .45)); }
+h1 { font-size: clamp(1.125rem, 1.6vw, 1.5rem); font-weight: 500; }
+.hero p { color: var(--dim); }
+
+/* featured projects: contained 16:9, caption underneath */
+.feature { display: block; max-width: 1400px; margin: clamp(5rem, 10vw, 9rem) auto 0; padding: 0 var(--pad); }
+.feature video, .feature img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.feature .caption { display: grid; grid-template-columns: 3rem 1fr; gap: .25rem 0; padding-top: 1.25rem; }
+.feature .caption span { color: var(--dim); grid-row: span 2; }
+.feature .caption p { color: var(--dim); }
+h2 { font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 500; line-height: 1.2; }
 .feature:hover { text-decoration: none; }
 .feature:hover h2 { text-decoration: underline; text-underline-offset: .2em; }
-
 
 .stage { position: fixed; inset: 0; z-index: -1; opacity: 0; transition: opacity .5s; pointer-events: none; }
 .stage.on { opacity: .55; }
@@ -30,15 +34,15 @@ h2 { font-size: clamp(1.5rem, 3.5vw, 3rem); font-weight: 500; line-height: 1.1; 
 .stage video, .stage.vid img { display: none; }
 .stage.vid video { display: block; }
 
-.index { padding: clamp(5rem, 12vw, 10rem) var(--pad); }
+.index { max-width: 1400px; margin: auto; padding: clamp(5rem, 12vw, 10rem) var(--pad); }
 .label { color: var(--dim); margin-bottom: 1.5rem; }
 .index ul { list-style: none; padding: 0; border-top: 1px solid rgb(255 255 255 / .15); }
 .index a { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; padding: 1rem 0; border-bottom: 1px solid rgb(255 255 255 / .15); transition: opacity .3s; }
-.index a span:first-child { font-size: clamp(1.25rem, 3vw, 2.5rem); font-weight: 500; letter-spacing: -.03em; }
+.index a span:first-child { font-size: clamp(1.125rem, 2vw, 1.75rem); font-weight: 500; }
 .index a span:last-child { color: var(--dim); white-space: nowrap; }
 .index a:hover { text-decoration: none; }
 .index ul:hover a:not(:hover) { opacity: .35; }
 
-footer { padding: var(--pad); padding-top: 2rem; padding-bottom: 4rem; }
+footer { max-width: 1400px; margin: auto; padding: var(--pad); padding-top: 2rem; padding-bottom: 4rem; }
 footer p:first-child { max-width: 45ch; margin-bottom: 2rem; color: var(--dim); }
 footer a { margin-right: 1.5rem; white-space: nowrap; }
